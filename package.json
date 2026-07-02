@@ -1,0 +1,12 @@
+{
+  "name": "gestor-tareas",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:backend": "cd backend && pnpm dev",
+    "dev:frontend": "cd frontend && pnpm dev",
+    "dev": "start cmd /k \"cd backend && pnpm dev\" && start cmd /k \"cd frontend && pnpm dev\"",
+    "seed": "cd backend && pnpm seed",
+    "build": "cd frontend && pnpm build"
+  }
+}

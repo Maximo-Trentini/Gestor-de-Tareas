@@ -1,0 +1,74 @@
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid #e0e7e0;
+  border-radius: 12px;
+  transition: all 0.2s;
+}
+
+.step:hover {
+  border-color: #a8d5b8;
+  background: #f8fbf8;
+}
+
+.completed {
+  background: #f0f7f0;
+  border-color: #a8d5b8;
+}
+
+.checkbox {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 50%;
+  border: 2px solid #40916c;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  transition: all 0.2s;
+  margin-top: 2px;
+}
+
+.checkbox:hover {
+  background: rgba(64, 145, 108, 0.1);
+}
+
+.completed .checkbox {
+  background: #40916c;
+  border-color: #40916c;
+}
+
+.checkbox:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.content {
+  flex: 1;
+}
+
+.title {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #1b4332;
+}
+
+.completed .title {
+  text-decoration: line-through;
+  color: #6b8c7b;
+}
+
+.description {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: #6b8c7b;
+  line-height: 1.4;
+}
