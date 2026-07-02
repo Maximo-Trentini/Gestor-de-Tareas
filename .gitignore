@@ -1,2 +1,6 @@
 .env
 desarrollo/
+node_modules/
+backend/*.log
+backend/uploads/
+dist/

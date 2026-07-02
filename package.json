@@ -6,7 +6,12 @@
     "dev:backend": "cd backend && pnpm dev",
     "dev:frontend": "cd frontend && pnpm dev",
     "dev": "start cmd /k \"cd backend && pnpm dev\" && start cmd /k \"cd frontend && pnpm dev\"",
-    "seed": "cd backend && pnpm seed",
-    "build": "cd frontend && pnpm build"
+    "seed": "cd backend && pnpm db:seed",
+    "build": "cd frontend && pnpm install && pnpm build && cd ../backend && pnpm install",
+    "start": "cd backend && node index.js",
+    "install:all": "cd backend && pnpm install && cd ../frontend && pnpm install"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
