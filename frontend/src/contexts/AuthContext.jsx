@@ -13,7 +13,11 @@ export const AuthProvider = ({ children }) => {
     const savedUser = localStorage.getItem('user');
     if (savedToken && savedUser) {
       setToken(savedToken);
-      setUser(JSON.parse(savedUser));
+      try {
+        setUser(JSON.parse(savedUser));
+      } catch {
+        localStorage.removeItem('user');
+      }
     }
     setLoading(false);
   }, []);
@@ -21,7 +25,9 @@ export const AuthProvider = ({ children }) => {
   const login = useCallback(async (username, password) => {
     const { data } = await authAPI.login({ username, password });
     localStorage.setItem('token', data.token);
-    localStorage.setItem('user', JSON.stringify(data.user));
+    if (data.user) {
+      localStorage.setItem('user', JSON.stringify(data.user));
+    }
     setToken(data.token);
     setUser(data.user);
     return data;
@@ -30,7 +36,9 @@ export const AuthProvider = ({ children }) => {
   const register = useCallback(async (username, password) => {
     const { data } = await authAPI.register({ username, password });
     localStorage.setItem('token', data.token);
-    localStorage.setItem('user', JSON.stringify(data.user));
+    if (data.user) {
+      localStorage.setItem('user', JSON.stringify(data.user));
+    }
     setToken(data.token);
     setUser(data.user);
     return data;
